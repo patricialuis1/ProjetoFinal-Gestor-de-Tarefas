@@ -1,0 +1,14 @@
+<?php
+date_default_timezone_set('Europe/Lisbon');
+$GLOBALS['config'] = require __DIR__ . '/../config.php';
+
+session_start();
+
+require __DIR__ . '/db.php';
+require __DIR__ . '/csrf.php';
+require __DIR__ . '/mail.php';
+require __DIR__ . '/auth.php';
+
+function e(?string $t): string {
+    return htmlspecialchars($t ?? '', ENT_QUOTES, 'UTF-8');
+}
