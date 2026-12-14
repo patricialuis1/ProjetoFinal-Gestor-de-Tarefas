@@ -1,1 +1,3 @@
-Require all denied
+<FilesMatch "^(config\.php|config\.example\.php|database\.sql)$">
+    Require all denied
+</FilesMatch>
