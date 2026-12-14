@@ -21,7 +21,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             } else {
                 session_regenerate_id(true);
                 $_SESSION['uid'] = (int)$u['id'];
-                header('Location: /painel.php');
+                if (!empty($_SESSION['convite_token'])) {
+                    header('Location: /convite.php?token=' . urlencode($_SESSION['convite_token']));
+                } else {
+                    header('Location: /painel.php');
+                }
                 exit;
             }
         } else {
