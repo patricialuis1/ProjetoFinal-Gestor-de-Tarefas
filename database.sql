@@ -93,3 +93,11 @@ CREATE TABLE resumos_enviados (
     PRIMARY KEY (utilizador_id, data),
     FOREIGN KEY (utilizador_id) REFERENCES utilizadores(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS emails_log (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    para VARCHAR(190) NOT NULL,
+    assunto VARCHAR(255) NOT NULL,
+    corpo TEXT NOT NULL,
+    criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
