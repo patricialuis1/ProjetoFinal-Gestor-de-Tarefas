@@ -35,14 +35,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html lang="pt">
 <head><meta charset="UTF-8"><title>Entrar</title></head>
 <body>
-<h1>Entrar</h1>
-<?php if ($erro): ?><p style="color:red"><?= e($erro) ?></p><?php endif; ?>
-<form method="post">
-    <?= csrf_campo() ?>
-    <p><label>Email <input type="email" name="email" required></label></p>
-    <p><label>Password <input type="password" name="password" required></label></p>
-    <button type="submit">Entrar</button>
-</form>
-<p><a href="registo.php">Criar conta</a></p>
+    <h1>Entrar</h1>
+    <?php if ($erro): ?><p style="color:red"><?= e($erro) ?></p><?php endif; ?>
+    <form method="post">
+        <?= csrf_campo() ?>
+        <p><label>Email <input type="email" name="email" required></label></p>
+        <p><label>Password <input type="password" name="password" required></label></p>
+        <button type="submit">Entrar</button>
+    </form>
+    <p><a href="registo.php">Criar conta</a></p>
+    <p><a href="recuperar.php">Esqueci-me da password</a></p>
 </body>
 </html>

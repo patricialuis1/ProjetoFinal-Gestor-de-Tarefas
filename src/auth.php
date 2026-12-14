@@ -4,21 +4,30 @@ function ip_cliente(): string {
 }
 
 // Limite: 5 tentativas por email e 20 por IP, nos últimos 15 minutos
-function demasiadas_tentativas(string $email): bool {
+// Limite: 5 por email e 20 por IP, nos últimos 15 minutos, por tipo
+function demasiadas_tentativas(string $email, string $tipo = 'login'): bool {
     $st = db()->prepare("SELECT COUNT(*) FROM tentativas_login
-        WHERE email = :e AND criado_em > (NOW() - INTERVAL 15 MINUTE)");
-    $st->execute([':e' => $email]);
+        WHERE email = :e AND tipo = :t AND criado_em > (NOW() - INTERVAL 15 MINUTE)");
+    $st->execute([':e' => $email, ':t' => $tipo]);
     if ($st->fetchColumn() >= 5) return true;
 
     $st = db()->prepare("SELECT COUNT(*) FROM tentativas_login
-        WHERE ip = :i AND criado_em > (NOW() - INTERVAL 15 MINUTE)");
-    $st->execute([':i' => ip_cliente()]);
+        WHERE ip = :i AND tipo = :t AND criado_em > (NOW() - INTERVAL 15 MINUTE)");
+    $st->execute([':i' => ip_cliente(), ':t' => $tipo]);
     return $st->fetchColumn() >= 20;
 }
 
-function registar_tentativa(string $email): void {
-    $st = db()->prepare("INSERT INTO tentativas_login (email, ip) VALUES (:e, :i)");
-    $st->execute([':e' => $email, ':i' => ip_cliente()]);
+function registar_tentativa(string $email, string $tipo = 'login'): void {
+    $st = db()->prepare("INSERT INTO tentativas_login (email, ip, tipo) VALUES (:e, :i, :t)");
+    $st->execute([':e' => $email, ':i' => ip_cliente(), ':t' => $tipo]);
+}
+
+// Só verifica se o token é válido, sem o gastar (para mostrar o formulário)
+function token_valido(string $token, string $tipo): bool {
+    $st = db()->prepare("SELECT COUNT(*) FROM tokens
+        WHERE token_hash = :h AND tipo = :t AND usado = 0 AND expira_em > NOW()");
+    $st->execute([':h' => hash('sha256', $token), ':t' => $tipo]);
+    return $st->fetchColumn() > 0;
 }
 
 // Guarda o HASH do token na BD e devolve o token original (para o link)

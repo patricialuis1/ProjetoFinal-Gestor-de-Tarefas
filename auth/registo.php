@@ -41,22 +41,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html lang="pt">
 <head><meta charset="UTF-8"><title>Registo</title></head>
 <body>
-<h1>Criar conta</h1>
+    <h1>Criar conta</h1>
 
-<?php if ($enviado): ?>
-    <p>Se o email for válido, enviámos-te uma mensagem com o link de confirmação.</p>
-<?php else: ?>
-    <?php foreach ($erros as $erro): ?>
-        <p style="color:red"><?= e($erro) ?></p>
-    <?php endforeach; ?>
-    <form method="post">
-        <?= csrf_campo() ?>
-        <p><label>Nome <input type="text" name="nome" value="<?= e($_POST['nome'] ?? '') ?>" required></label></p>
-        <p><label>Email <input type="email" name="email" value="<?= e($_POST['email'] ?? '') ?>" required></label></p>
-        <p><label>Password <input type="password" name="password" required></label></p>
-        <button type="submit">Registar</button>
-    </form>
-    <p>Já tens conta? <a href="login.php">Entrar</a></p>
-<?php endif; ?>
+    <?php if ($enviado): ?>
+        <p>Se o email for válido, enviámos-te uma mensagem com o link de confirmação.</p>
+    <?php else: ?>
+        <?php foreach ($erros as $erro): ?>
+            <p style="color:red"><?= e($erro) ?></p>
+        <?php endforeach; ?>
+        <form method="post">
+            <?= csrf_campo() ?>
+            <p><label>Nome <input type="text" name="nome" value="<?= e($_POST['nome'] ?? '') ?>" required></label></p>
+            <p><label>Email <input type="email" name="email" value="<?= e($_POST['email'] ?? '') ?>" required></label></p>
+            <p><label>Password <input type="password" name="password" required></label></p>
+            <button type="submit">Registar</button>
+        </form>
+        <p>Já tens conta? <a href="login.php">Entrar</a></p>
+    <?php endif; ?>
 </body>
 </html>
