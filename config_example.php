@@ -13,5 +13,4 @@ return [
         'pass' => 'password',
     ],
     'site_url' => 'https://sanpatand.antrob.eu',
-    'cron_token' => 'string-aleatoria-longa',
 ];
