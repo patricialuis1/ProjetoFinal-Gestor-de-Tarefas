@@ -1,5 +1,5 @@
 <?php
-require __DIR__ . '/src/init.php';
+require __DIR__ . '/../src/init.php';
 
 $token = $_GET['token'] ?? '';
 $uid = $token !== '' ? consumir_token($token, 'confirmar_email') : null;

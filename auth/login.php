@@ -1,5 +1,5 @@
 <?php
-require __DIR__ . '/src/init.php';
+require __DIR__ . '/../src/init.php';
 
 $erro = '';
 
@@ -21,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             } else {
                 session_regenerate_id(true);
                 $_SESSION['uid'] = (int)$u['id'];
-                header('Location: painel.php');
+                header('Location: /painel.php');
                 exit;
             }
         } else {

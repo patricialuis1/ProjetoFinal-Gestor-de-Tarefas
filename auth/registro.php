@@ -1,5 +1,5 @@
 <?php
-require __DIR__ . '/src/init.php';
+require __DIR__ . '/../src/init.php';
 
 $erros = [];
 $enviado = false;
@@ -26,7 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $uid = (int)db()->lastInsertId();
 
             $token = criar_token($uid, 'confirmar_email', 24 * 60);
-            $link = $GLOBALS['config']['site_url'] . '/confirmar.php?token=' . $token;
+            $link = $GLOBALS['config']['site_url'] . '/auth/confirmar.php?token=' . $token;
             enviarMail($email, 'Confirma o teu email',
                 '<p>Olá ' . e($nome) . ',</p>'
               . '<p>Confirma o teu email aqui: <a href="' . $link . '">' . $link . '</a></p>'

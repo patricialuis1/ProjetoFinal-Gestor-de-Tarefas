@@ -6,10 +6,10 @@ $u = exigir_login();
 <html lang="pt">
 <head><meta charset="UTF-8"><title>Painel</title></head>
 <body>
-<h1>Olá, <?= e($u['nome']) ?>!</h1>
-<form method="post" action="logout.php">
-    <?= csrf_campo() ?>
-    <button type="submit">Sair</button>
-</form>
+    <h1>Olá, <?= e($u['nome']) ?>!</h1>
+    <form method="post" action="/auth/logout.php">
+        <?= csrf_campo() ?>
+        <button type="submit">Sair</button>
+    </form>
 </body>
 </html>

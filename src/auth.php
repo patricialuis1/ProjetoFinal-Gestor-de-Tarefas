@@ -54,7 +54,7 @@ function utilizador_atual(): ?array {
 function exigir_login(): array {
     $u = utilizador_atual();
     if (!$u) {
-        header('Location: login.php');
+        header('Location: /auth/login.php');
         exit;
     }
     return $u;
