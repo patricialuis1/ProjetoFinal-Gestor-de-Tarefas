@@ -1,4 +1,3 @@
-# ProjetoFinal-Gestor-de-Tarefas
 # Projeto 4 — Gestor de Tarefas Partilhado
 
 ## Descrição
