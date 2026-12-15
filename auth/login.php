@@ -48,6 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <button type="submit">Entrar</button>
     </form>
     <p><a href="registo.php">Criar conta</a></p>
+    <p><a href="reenviar_confirmacao.php">Reenviar email de confirmação</a></p>
     <p><a href="recuperar.php">Esqueci-me da password</a></p>
 </body>
 </html>
