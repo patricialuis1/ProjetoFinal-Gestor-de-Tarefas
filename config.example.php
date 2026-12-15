@@ -6,7 +6,8 @@ return [
         'user' => 'utilizador',
         'pass' => 'password',
     ],
-    'smtp' => [
+   'smtp' => [
+        'modo' => 'smtp',
         'host' => 'smtp.hostinger.com',
         'porta' => 465,
         'user' => 'email@exemplo.pt',
