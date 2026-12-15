@@ -19,32 +19,36 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if ($u) {
             $token = criar_token((int)$u['id'], 'recuperar_pass', 30);
-            $link = $GLOBALS['config']['site_url'] . '/auth/nova_password.php?token=' . $token;
+            $link = rtrim($GLOBALS['config']['site_url'], '/') . '/auth/nova_password.php?token=' . $token;
             enviarMail($email, 'Recuperar password',
                 '<p>Olá ' . e($u['nome']) . ',</p>'
               . '<p>Para definires uma nova password: <a href="' . $link . '">' . $link . '</a></p>'
               . '<p>O link é válido durante 30 minutos e só pode ser usado uma vez.</p>');
         }
-        // Mesma mensagem exista ou não o email
         $enviado = true;
     }
 }
+
+render_header('Recuperar password');
 ?>
-<!DOCTYPE html>
-<html lang="pt">
-<head><meta charset="UTF-8"><title>Recuperar password</title></head>
-<body>
+
+<div class="card" style="max-width: 460px; margin: 2rem auto;">
     <h1>Recuperar password</h1>
     <?php if ($enviado): ?>
-        <p>Se o email existir, enviámos um link para definires uma nova password.</p>
+        <div class="alert alert-ok">Se o email existir, enviámos um link para definires uma nova password.</div>
     <?php else: ?>
-        <?php if ($erro): ?><p style="color:red"><?= e($erro) ?></p><?php endif; ?>
+        <?php if ($erro): ?>
+            <div class="alert alert-err"><?= e($erro) ?></div>
+        <?php endif; ?>
         <form method="post">
             <?= csrf_campo() ?>
-            <p><label>Email <input type="email" name="email" required></label></p>
-            <button type="submit">Enviar link</button>
+            <p><label>Email
+                <input type="email" name="email" required>
+            </label></p>
+            <button type="submit" class="btn">Enviar link</button>
         </form>
     <?php endif; ?>
-    <p><a href="login.php">Voltar ao login</a></p>
-</body>
-</html>
+    <p class="muted" style="margin-top: 1rem;"><a href="login.php">Voltar ao login</a></p>
+</div>
+
+<?php render_footer(); ?>

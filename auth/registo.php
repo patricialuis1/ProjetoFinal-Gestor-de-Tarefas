@@ -3,7 +3,6 @@ require __DIR__ . '/../src/init.php';
 
 $erros = [];
 $enviado = false;
-$erroEmail = false;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_verificar();
@@ -27,41 +26,44 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $uid = (int)db()->lastInsertId();
 
             $token = criar_token($uid, 'confirmar_email', 24 * 60);
-            $link = $GLOBALS['config']['site_url'] . '/auth/confirmar.php?token=' . $token;
-            $erroEmail = !enviarMail($email, 'Confirma o teu email',
+            $link = rtrim($GLOBALS['config']['site_url'], '/') . '/auth/confirmar.php?token=' . $token;
+            enviarMail($email, 'Confirma o teu email',
                 '<p>Olá ' . e($nome) . ',</p>'
               . '<p>Confirma o teu email aqui: <a href="' . $link . '">' . $link . '</a></p>'
               . '<p>O link é válido durante 24 horas.</p>');
         }
-        // Mensagem igual exista ou não o email (não revela quem tem conta)
         $enviado = true;
     }
 }
+
+render_header('Criar conta');
 ?>
-<!DOCTYPE html>
-<html lang="pt">
-<head><meta charset="UTF-8"><title>Registo</title></head>
-<body>
+
+<div class="card" style="max-width: 460px; margin: 2rem auto;">
     <h1>Criar conta</h1>
 
     <?php if ($enviado): ?>
-        <?php if ($erroEmail): ?>
-            <p style="color:red">A conta foi criada, mas não foi possível enviar o email de confirmação. Usa a opção para reenviar na página de entrada.</p>
-        <?php else: ?>
-            <p>Se o email for válido, enviámos-te uma mensagem com o link de confirmação.</p>
-        <?php endif; ?>
+        <div class="alert alert-ok">Se o email for válido, enviámos-te uma mensagem com o link de confirmação.</div>
+        <a href="login.php" class="btn btn-secondary">Ir para o login</a>
     <?php else: ?>
         <?php foreach ($erros as $erro): ?>
-            <p style="color:red"><?= e($erro) ?></p>
+            <div class="alert alert-err"><?= e($erro) ?></div>
         <?php endforeach; ?>
         <form method="post">
             <?= csrf_campo() ?>
-            <p><label>Nome <input type="text" name="nome" value="<?= e($_POST['nome'] ?? '') ?>" required></label></p>
-            <p><label>Email <input type="email" name="email" value="<?= e($_POST['email'] ?? '') ?>" required></label></p>
-            <p><label>Password <input type="password" name="password" required></label></p>
-            <button type="submit">Registar</button>
+            <p><label>Nome
+                <input type="text" name="nome" value="<?= e($_POST['nome'] ?? '') ?>" required>
+            </label></p>
+            <p><label>Email
+                <input type="email" name="email" value="<?= e($_POST['email'] ?? '') ?>" required>
+            </label></p>
+            <p><label>Password (mín. 8 caracteres)
+                <input type="password" name="password" minlength="8" required>
+            </label></p>
+            <button type="submit" class="btn">Registar</button>
         </form>
-        <p>Já tens conta? <a href="login.php">Entrar</a></p>
+        <p class="muted" style="margin-top: 1rem;">Já tens conta? <a href="login.php">Entrar</a></p>
     <?php endif; ?>
-</body>
-</html>
+</div>
+
+<?php render_footer(); ?>

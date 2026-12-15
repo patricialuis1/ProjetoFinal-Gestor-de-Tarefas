@@ -34,21 +34,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 }
+
+render_header('Entrar');
 ?>
-<!DOCTYPE html>
-<html lang="pt">
-<head><meta charset="UTF-8"><title>Entrar</title></head>
-<body>
+
+<div class="card" style="max-width: 460px; margin: 2rem auto;">
     <h1>Entrar</h1>
-    <?php if ($erro): ?><p style="color:red"><?= e($erro) ?></p><?php endif; ?>
+    <?php if ($erro): ?>
+        <div class="alert alert-err"><?= e($erro) ?></div>
+    <?php endif; ?>
     <form method="post">
         <?= csrf_campo() ?>
-        <p><label>Email <input type="email" name="email" required></label></p>
-        <p><label>Password <input type="password" name="password" required></label></p>
-        <button type="submit">Entrar</button>
+        <p><label>Email
+            <input type="email" name="email" value="<?= e($_POST['email'] ?? '') ?>" required>
+        </label></p>
+        <p><label>Password
+            <input type="password" name="password" required>
+        </label></p>
+        <button type="submit" class="btn">Entrar</button>
     </form>
-    <p><a href="registo.php">Criar conta</a></p>
-    <p><a href="reenviar_confirmacao.php">Reenviar email de confirmação</a></p>
-    <p><a href="recuperar.php">Esqueci-me da password</a></p>
-</body>
-</html>
+    <p class="muted" style="margin-top: 1rem;">
+        <a href="registo.php">Criar conta</a> · <a href="recuperar.php">Esqueci-me da password</a>
+    </p>
+</div>
+
+<?php render_footer(); ?>
