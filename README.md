@@ -38,7 +38,6 @@ Os resumos diários incluem tarefas que vencem nesse dia e tarefas em atraso. Ut
 ## Tecnologias utilizadas
 - HTML
 - CSS
-- JavaScript
 - PHP
 - MySQL
 
