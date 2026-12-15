@@ -16,10 +16,12 @@ function enviarMail(string $para, string $assunto, string $corpoHtml): bool {
         $m->SMTPAuth   = true;
         $m->Username   = $c['user'];
         $m->Password   = $c['pass'];
-        $m->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
+        $m->SMTPSecure = !empty($c['seguranca'])
+            ? $c['seguranca']
+            : PHPMailer::ENCRYPTION_SMTPS;
         $m->Port       = $c['porta'];
         $m->CharSet    = 'UTF-8';
-        $m->setFrom($c['user'], 'Gestor de Tarefas');
+        $m->setFrom($c['from'] ?? $c['user'], 'Gestor de Tarefas');
         $m->addAddress($para);
         $m->isHTML(true);
         $m->Subject = $assunto;
