@@ -3,6 +3,7 @@ require __DIR__ . '/../src/init.php';
 
 $erros = [];
 $enviado = false;
+$erroEmail = false;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_verificar();
@@ -27,7 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             $token = criar_token($uid, 'confirmar_email', 24 * 60);
             $link = $GLOBALS['config']['site_url'] . '/auth/confirmar.php?token=' . $token;
-            enviarMail($email, 'Confirma o teu email',
+            $erroEmail = !enviarMail($email, 'Confirma o teu email',
                 '<p>Olá ' . e($nome) . ',</p>'
               . '<p>Confirma o teu email aqui: <a href="' . $link . '">' . $link . '</a></p>'
               . '<p>O link é válido durante 24 horas.</p>');
@@ -44,7 +45,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <h1>Criar conta</h1>
 
     <?php if ($enviado): ?>
-        <p>Se o email for válido, enviámos-te uma mensagem com o link de confirmação.</p>
+        <?php if ($erroEmail): ?>
+            <p style="color:red">A conta foi criada, mas não foi possível enviar o email de confirmação. Usa a opção para reenviar na página de entrada.</p>
+        <?php else: ?>
+            <p>Se o email for válido, enviámos-te uma mensagem com o link de confirmação.</p>
+        <?php endif; ?>
     <?php else: ?>
         <?php foreach ($erros as $erro): ?>
             <p style="color:red"><?= e($erro) ?></p>
