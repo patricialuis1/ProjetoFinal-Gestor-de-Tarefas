@@ -7,6 +7,8 @@ DROP TABLE IF EXISTS grupos;
 DROP TABLE IF EXISTS tentativas_login;
 DROP TABLE IF EXISTS tokens;
 DROP TABLE IF EXISTS utilizadores;
+DROP TABLE IF EXISTS notificacoes;
+DROP TABLE IF EXISTS comentarios;
 SET FOREIGN_KEY_CHECKS = 1;
 
 CREATE TABLE utilizadores (
@@ -94,10 +96,24 @@ CREATE TABLE resumos_enviados (
     FOREIGN KEY (utilizador_id) REFERENCES utilizadores(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-CREATE TABLE IF NOT EXISTS emails_log (
+CREATE TABLE IF NOT EXISTS notificacoes (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    para VARCHAR(190) NOT NULL,
-    assunto VARCHAR(255) NOT NULL,
+    utilizador_id INT NOT NULL,
+    mensagem VARCHAR(255) NOT NULL,
+    link VARCHAR(255) NULL,
+    lida TINYINT(1) NOT NULL DEFAULT 0,
+    criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    INDEX (utilizador_id, lida, criado_em),
+    FOREIGN KEY (utilizador_id) REFERENCES utilizadores(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS comentarios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    tarefa_id INT NOT NULL,
+    utilizador_id INT NOT NULL,
     corpo TEXT NOT NULL,
-    criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+    criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    INDEX (tarefa_id, criado_em),
+    FOREIGN KEY (tarefa_id) REFERENCES tarefas(id) ON DELETE CASCADE,
+    FOREIGN KEY (utilizador_id) REFERENCES utilizadores(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

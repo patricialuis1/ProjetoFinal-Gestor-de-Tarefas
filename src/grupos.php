@@ -19,7 +19,6 @@ function grupos_do_utilizador(int $uid): array {
     return $st->fetchAll();
 }
 
-// Devolve o grupo se o utilizador for membro; senão responde 403
 function exigir_membro(int $gid, int $uid): array {
     $st = db()->prepare("SELECT g.* FROM grupos g
         JOIN membros_grupo m ON m.grupo_id = g.id
@@ -41,7 +40,6 @@ function membros_do_grupo(int $gid): array {
     return $st->fetchAll();
 }
 
-// Convite: guarda o HASH do token, validade de 7 dias
 function criar_convite(int $gid, string $email, int $criadoPor): string {
     $token = bin2hex(random_bytes(32));
     $st = db()->prepare("INSERT INTO convites (grupo_id, email, token_hash, expira_em, criado_por)
@@ -51,7 +49,6 @@ function criar_convite(int $gid, string $email, int $criadoPor): string {
     return $token;
 }
 
-// Só consulta (não gasta o token): devolve o convite com o nome do grupo
 function convite_info(string $token): ?array {
     $st = db()->prepare("SELECT c.grupo_id, c.email, g.nome AS grupo_nome
         FROM convites c JOIN grupos g ON g.id = c.grupo_id
@@ -60,7 +57,6 @@ function convite_info(string $token): ?array {
     return $st->fetch() ?: null;
 }
 
-// Gasta o convite (uso único) e adiciona o utilizador ao grupo
 function aceitar_convite(string $token, int $uid): ?int {
     $h = hash('sha256', $token);
     $pdo = db();
@@ -80,4 +76,36 @@ function aceitar_convite(string $token, int $uid): ?int {
     $st->execute([':g' => $gid, ':u' => $uid]);
     $pdo->commit();
     return $gid;
+}
+
+function e_membro_do_grupo(int $gid, int $uid): bool {
+    $st = db()->prepare("SELECT 1 FROM membros_grupo WHERE grupo_id = :g AND utilizador_id = :u");
+    $st->execute([':g' => $gid, ':u' => $uid]);
+    return (bool)$st->fetchColumn();
+}
+
+function remover_membro(int $gid, int $donoId, int $alvoUid): bool {
+    if ($donoId === $alvoUid) {
+        return false;
+    }
+
+    $pdo = db();
+    $st = $pdo->prepare("SELECT dono_id FROM grupos WHERE id = :g");
+    $st->execute([':g' => $gid]);
+    if ((int)$st->fetchColumn() !== $donoId) {
+        return false;
+    }
+
+    $pdo->beginTransaction();
+    $st = $pdo->prepare("UPDATE tarefas SET responsavel_id = NULL
+        WHERE grupo_id = :g AND responsavel_id = :u");
+    $st->execute([':g' => $gid, ':u' => $alvoUid]);
+
+    $st = $pdo->prepare("DELETE FROM membros_grupo
+        WHERE grupo_id = :g AND utilizador_id = :u");
+    $st->execute([':g' => $gid, ':u' => $alvoUid]);
+    $removido = $st->rowCount() === 1;
+    $pdo->commit();
+
+    return $removido;
 }

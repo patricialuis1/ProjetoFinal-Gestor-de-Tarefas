@@ -9,6 +9,10 @@ require __DIR__ . '/csrf.php';
 require __DIR__ . '/mail.php';
 require __DIR__ . '/auth.php';
 require __DIR__ . '/grupos.php';
+require_once __DIR__ . '/notificacoes.php';
+require_once __DIR__ . '/tarefas.php';
+require_once __DIR__ . '/comentarios.php';
+require_once __DIR__ . '/layout.php';
 
 function e(?string $t): string {
     return htmlspecialchars($t ?? '', ENT_QUOTES, 'UTF-8');
